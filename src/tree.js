@@ -3,6 +3,7 @@ export const node = function(value, left = null, right = null){
     this.left = left;
     this.right = right;
 
+    //used for insert function
     this.sort = function(val){
         if(val > value){
             if(this.right != null) this.right.sort(val);
@@ -14,6 +15,7 @@ export const node = function(value, left = null, right = null){
         }
     }
 
+    //returns number of children
     this.children = function(){
         let count = 0;
         if(this.left != null) count++;
@@ -36,7 +38,7 @@ export const Tree = function(){
         this.root = this.buildTreeRecur(arr, 0, arr.length - 1);
         return this.root;
     }
-
+    
     this.buildTreeRecur = function(arr, start, end){
         if(start > end) return null;
 
@@ -122,6 +124,7 @@ export const Tree = function(){
         return leadingNode
     }
 
+    //breath first
     this.levelOrderForEach = function(func){
         if(typeof func !== 'function') throw new Error('callback function required')
         let q = [this.root];
@@ -136,6 +139,7 @@ export const Tree = function(){
         }
     }
 
+    //depth first
     this.inOrderForEach = function(func, node = this.root){
         if(typeof func !== 'function') throw new Error('callback function required')
         if(node.left != null) this.inOrderForEach(func, node.left);
@@ -157,6 +161,7 @@ export const Tree = function(){
         func(node);
     }
 
+    //from root to node
     this.depth = function(val){
         let count = 1;
         let currNode = this.root;
@@ -174,6 +179,7 @@ export const Tree = function(){
         return count;
     }
 
+    //from node to leaf
     this.height = function(node){
         if(Number.isInteger(node)) node = this.find(node);
         if(node == null) return null;
